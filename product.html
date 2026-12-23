@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#241432" />
+    <meta name="description" content="Детальна інформація про товар у магазині WIDE." />
+    <title>Товар — WIDE</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="product-page.css" />
+    <script src="https://unpkg.com/lucide@1.94.0/dist/umd/lucide.min.js" defer></script>
+    <script src="catalog-data.js" defer></script>
+    <link rel="stylesheet" href="cart.css" />
+    <script src="profile/store.js" defer></script>
+    <link rel="stylesheet" href="wide.css" />
+    <script src="wide-config.js" defer></script>
+    <script src="wide.js" data-page="product" defer></script>
+  </head>
+  <body class="product-page-body">
+    <div class="announcement"><div class="announcement-inner"><img class="announcement-banner" src="assets/wide-sale-banner.png" alt="Новорічний розпродаж: знижки до 60%" /><button class="announcement-close" aria-label="Закрити повідомлення">×</button></div></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="icon-button mobile-menu-button" id="mobile-menu-button" aria-label="Відкрити меню" aria-expanded="false"><i data-lucide="menu" aria-hidden="true"></i></button>
+        <a class="brand" href="index.html" aria-label="WIDE — на головну"><img class="brand-horizontal" src="assets/wide-horizontal-holiday-white.png" alt="WIDE зі святковою гірляндою" /></a>
+        <div class="catalog-wrap">
+          <button class="catalog-trigger" id="catalog-trigger" aria-expanded="false"><i data-lucide="layout-grid" aria-hidden="true"></i><span>Каталог</span></button>
+          <div class="catalog-popover" id="catalog-popover" hidden></div>
+        </div>
+        <form class="search-box" id="search-form" role="search">
+          <i data-lucide="search" aria-hidden="true"></i><input id="search-input" type="search" placeholder="Я шукаю..." autocomplete="off" aria-label="Пошук товарів" /><i class="search-mic" data-lucide="mic" aria-hidden="true"></i>
+          <button type="button" class="search-clear" id="search-clear" aria-label="Очистити пошук" hidden>×</button><button class="search-submit" type="submit">Знайти</button>
+        </form>
+        <div class="header-actions">
+          <button class="header-action account-action" id="account-button" aria-label="Мій профіль"><i data-lucide="user-round" aria-hidden="true"></i></button>
+          <button class="header-action favorites-action" id="favorites-button" aria-label="Обране"><i data-lucide="heart" aria-hidden="true"></i><b class="action-count" id="favorite-count" hidden>0</b></button>
+          <button class="header-action cart-action" id="cart-button" aria-label="Кошик"><i data-lucide="shopping-cart" aria-hidden="true"></i><b class="action-count" id="cart-count" hidden>0</b></button>
+        </div>
+      </div>
+    </header>
+    <div class="mobile-search-row">
+      <form class="search-box mobile-search" id="mobile-search-form" role="search"><i data-lucide="search" aria-hidden="true"></i><input id="mobile-search-input" type="search" placeholder="Я шукаю..." aria-label="Пошук товарів" /><i class="search-mic" data-lucide="mic" aria-hidden="true"></i><button type="submit" class="search-submit">Знайти</button></form>
+    </div>
+    <main class="detail-page-main">
+      <nav class="detail-breadcrumbs" aria-label="Навігаційний ланцюжок"><a href="index.html">Головна</a><span>›</span><a href="index.html#products">Каталог</a><span>›</span><span id="detail-category">Товар</span></nav>
+      <div class="detail-tabs"><a class="active" href="#about-product">Про товар</a><a href="#specifications">Характеристики</a><a href="#delivery-info">Доставка й оплата</a><a href="#reviews">Відгуки</a></div>
+      <div class="detail-columns" id="product-page-content"></div>
+      <section class="detail-specifications" id="specifications"><h2>Характеристики</h2><div class="specification-row"><span>Категорія</span><strong id="spec-category">—</strong></div><div class="specification-row"><span>Рейтинг покупців</span><strong id="spec-rating">—</strong></div><div class="specification-row"><span>Доставка</span><strong id="spec-delivery">—</strong></div></section>
+    </main>
+    <div class="detail-toast" id="detail-toast" role="status" aria-live="polite"></div>
+    <dialog class="account-dialog checkout-dialog" id="checkout-dialog">
+      <button class="close-button dialog-close" id="checkout-close" aria-label="Закрити">×</button>
+      <span class="section-eyebrow">Майже готово</span><h2>Куди доставити?</h2><p>Заповни контактні дані для демооформлення замовлення.</p>
+      <form id="checkout-form"><label for="order-name">Твоє ім’я</label><input id="order-name" type="text" required placeholder="Наприклад, Олена" /><label for="order-phone">Номер телефону</label><input id="order-phone" type="tel" required placeholder="+380 __ ___ __ __" /><label for="order-city">Місто</label><input id="order-city" type="text" required placeholder="Київ" /><button class="checkout-button" type="submit">Підтвердити замовлення <span>→</span></button></form><small>Це демонстраційна форма: замовлення не надсилається в магазин.</small>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+body {
+  --accent:#9113f3;
+  --action:#7620c5;
+  --divider:#e8e5eb;
+  --soft:#f6efff;
+  --secondary:#746e7c;
+  background:#fff;
+  color:#211e25;
+}
+[hidden] { display:none!important }
+#catalog-popover { max-height:calc(100dvh - 128px); overflow:auto }
+#catalog-popover svg { width:19px; height:19px }
+.cabinet {
+  max-width:1600px;
+  padding:0 32px;
+  margin:0 auto 80px;
+  display:grid;
+  grid-template-columns:clamp(247px,20vw,300px) minmax(0,1fr);
+  gap:clamp(24px,2.65vw,40px);
+  align-items:start;
+  min-height:65vh;
+}
+.cabinet, #modal { font-size:14px; line-height:1.45; overflow-wrap:anywhere }
+.cabinet button, #modal button { cursor:pointer }
+#side { padding-top:16px; border-right:1px solid var(--divider) }
+#side a, #side button {
+  display:flex; align-items:center; gap:10px; padding:7px 16px;
+  min-height:38px; text-align:left; color:inherit;
+}
+#side button { border:0; background:none; width:100% }
+#side svg { flex:none; width:22px; height:22px; color:#837f88 }
+#side .promo, #side .identity {
+  min-height:68px; border-bottom:1px solid var(--divider);
+}
+#side .promo { background:#f3eaff; font-weight:700 }
+.promo img { width:25px; border-radius:6px }
+#side .orders { background:#fffbe9 }
+#side .orders svg { color:#986000; background:#ffe468; width:25px; height:25px; padding:3px; border-radius:50% }
+#side small { font-size:12px; line-height:1.4; display:block; font-weight:400; margin-top:2px }
+#side .identity, #side .identity svg { color:var(--accent) }
+#side .identity svg { height:26px; width:26px }
+.identity small { color:var(--secondary) }
+.nav-group { border-bottom:1px solid var(--divider); padding:8px 0 }
+.nav-group:last-child { border:none }
+.nav-group small { margin-left:auto; color:var(--action) }
+#side a:hover, #side button:hover, #side a[aria-current] { color:var(--action); background:var(--soft) }
+#side a[aria-current] svg, #side a:hover svg, #side button:hover svg { color:inherit }
+#panel { min-width:0; padding-top:24px; outline:none }
+#panel:only-child, #side[hidden]+#panel { grid-column:1/-1 }
+#panel h1 { margin:0 0 20px; font:700 28px/1.35 Manrope,Arial,sans-serif; letter-spacing:-.025em }
+.fold, .review { border:1px solid var(--divider); border-radius:9px; margin-bottom:8px; background:#fff }
+.fold summary {
+  display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+  padding:13px 16px; cursor:pointer; list-style:none;
+  font:700 18px/1.33 Manrope,Arial,sans-serif; letter-spacing:-.012em;
+}
+.fold summary::-webkit-details-marker { display:none }
+.fold summary small { display:block; margin-top:9px; font:400 14px/1.4 'DM Sans',Arial,sans-serif; letter-spacing:0 }
+.fold summary svg { color:var(--action); flex:none; width:19px; height:19px; margin:3px 3px 0 0; transition:transform .15s }
+.fold[open] summary svg { transform:rotate(180deg) }
+.fold[open] summary small { display:none }
+.fold[open], .fold:hover { border-color:#d7c8e7 }
+.inside { padding:4px 16px 18px }
+.note { margin:30px 0; color:var(--secondary) }
+.buttons.providers { gap:16px; margin-bottom:35px }
+.connection {
+  display:flex; align-items:center; gap:14px; min-width:200px; padding:14px 18px;
+  text-align:left; border:1px solid var(--divider); border-radius:6px; background:white; font-size:16px;
+}
+.connection svg { color:var(--secondary) }
+.connection:hover, .connection[aria-pressed=true] { background:var(--soft); border-color:#e3cefa }
+.connection small { display:block; font-size:14px; color:var(--action) }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:740px }
+.fields label { display:grid; gap:6px; font-size:13px; color:#4d4555 }
+.fields input:not([type=checkbox]), .fields textarea, .fields select {
+  display:block; min-width:0; width:100%; background:#fff; color:var(--ink);
+  padding:10px 12px; font:inherit; font-size:14px; border:1px solid #dcd5e3; border-radius:8px;
+}
+.fields textarea { resize:vertical }
+.fields input:focus, .fields textarea:focus, .fields select:focus { outline:2px solid #e8d4ff; border-color:var(--accent) }
+.fields .tick { display:flex; align-items:center; gap:9px; font-size:14px; cursor:pointer }
+.tick input { accent-color:var(--accent); width:18px; height:18px; flex:none; margin:0 }
+.buttons, .record, .checkout, .dialog-top { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.fields + .buttons, .inside > .buttons { margin-top:18px }
+.primary, .outline, .link { border:none; background:none; color:var(--action); font-weight:600; padding:6px 0 }
+.outline, .primary { display:inline-flex; align-items:center; justify-content:center; min-height:40px; border:1px solid var(--accent); padding:8px 15px; border-radius:9px; max-width:100% }
+.primary { background:var(--accent); color:#fff }
+.primary:hover { background:var(--action) }
+.outline:hover { background:var(--soft) }
+.danger { color:#b6304b }
+.link:hover, #panel a:not(.outline):hover { text-decoration:underline }
+.record, .checkout { padding:16px 0; border-bottom:1px solid var(--divider); justify-content:space-between }
+.record:last-child { border-bottom:none }
+.record+.outline { margin-top:16px }
+.record small, .stars small { color:var(--secondary); font-size:13px }
+.record small { display:block }
+.checkout { font-size:17px; border:0; justify-content:flex-end; gap:20px }
+.product-ref { display:flex; align-items:center; gap:12px; font-weight:600; min-width:0 }
+.product-row .product-ref { flex:1 1 245px }
+.product-ref img { width:76px; height:76px; object-fit:cover; border-radius:8px; background:var(--soft) }
+.stepper { display:flex; align-items:center; gap:8px; border:1px solid var(--divider); border-radius:8px }
+.stepper button { width:34px; font-size:17px; line-height:1.45 }
+.empty, .welcome { display:grid; justify-items:center; text-align:center; align-content:center; gap:16px; padding:40px 15px; min-height:240px }
+.welcome { max-width:430px; margin:5vh auto }
+.welcome img { width:64px; border-radius:16px }
+.welcome p { margin:0 0 10px; color:var(--secondary) }
+.review { padding:16px }
+.review p { white-space:pre-line }
+.stars, .welcome a, #panel .buttons a { color:var(--action) }
+.matrix { overflow:auto; margin-top:16px }
+.matrix table { border-collapse:collapse; width:100% }
+.matrix th, .matrix td { border:1px solid var(--divider); padding:12px; text-align:left; vertical-align:top }
+.matrix th { background:#faf8fc; font-weight:500 }
+.matrix td { min-width:185px }
+.matrix .product-ref { display:grid }
+.matrix img { width:120px; height:110px }
+#modal { color:var(--ink); width:min(440px,94%); max-height:90dvh; padding:24px; border:0; border-radius:16px; box-shadow:var(--shadow) }
+#modal::backdrop { background:#180e2766 }
+#modal .fields { grid-template-columns:minmax(0,1fr) }
+.dialog-top { justify-content:space-between; margin-bottom:20px; flex-wrap:nowrap }
+.dialog-top h2 { font-size:20px; margin:0 }
+.dialog-top button { flex:none }
+#notice:not(:empty) { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); max-width:92vw; width:max-content; padding:12px 20px; color:#fff; background:#291638; border-radius:10px; z-index:45; pointer-events:none }
+.site-footer { border-top:4px solid var(--accent) }
+.site-footer a:hover { color:#e5c6ff }
+@media(max-width:860px) {
+  .cabinet { display:block; padding:0 18px; margin-bottom:42px }
+  #side { display:none; border:0; padding-top:6px }
+  #side.expanded { display:block }
+  #side .nav-group a, #side button { min-height:44px }
+  #panel { padding-top:16px }
+  #panel h1 { font-size:24px; margin-bottom:16px }
+  .fold summary { font-size:16px }
+  .mobile-search-row { border-bottom:1px solid var(--divider) }
+  .fields input:not([type=checkbox]), .fields textarea, .fields select { font-size:16px }
+}
+@media(max-width:580px) {
+  .connection { width:100% }
+  .cabinet { padding:0 12px }
+  .fields { grid-template-columns:minmax(0,1fr) }
+  .fold summary { padding:14px 12px }
+  .fold summary small { font-size:13px; margin-top:6px }
+  .inside { padding:4px 12px 14px }
+  .buttons { gap:8px 12px }
+  .buttons button { min-height:40px }
+  .record { align-items:flex-start; flex-direction:column; gap:8px }
+  .product-row .product-ref { flex:auto }
+  .checkout { justify-content:space-between }
+  .matrix th, .matrix td { padding:8px; font-size:13px }
+  .matrix td { min-width:155px }
+  #modal { padding:18px }
+  .site-header .header-inner { gap:6px; padding:0 10px }
+  .site-header .brand { flex-basis:86px }
+  .mobile-search { min-width:0 }
+}

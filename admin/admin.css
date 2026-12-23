@@ -1,0 +1,30 @@
+.back {color:white;white-space:nowrap;margin-left:auto}
+#side h3 {margin:20px 16px 8px;color:var(--secondary);font-size:13px}
+#side a {min-height:46px}
+#side .identity {margin-bottom:10px}
+#panel h2 {font-size:19px;margin:24px 0 12px}
+.metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.metrics a,.user-box {padding:20px;border:1px solid var(--divider);border-radius:14px}
+.metrics a:hover {background:var(--soft)}
+.metrics strong {display:block;font-size:32px;color:var(--action);margin-top:12px}
+#find {align-items:end}
+#find label {display:grid;gap:6px;max-width:100%}
+#find input,.buttons select {max-width:100%;height:40px;background:white;color:inherit;padding:0 10px;border-radius:9px;border:1px solid #dcd5e3}
+.user-box,#result:not(:empty) {margin-top:18px}
+#panel .user-box h2 {margin:0}
+#panel .matrix td {min-width:90px;vertical-align:middle}
+#panel .matrix table {min-width:570px;overflow-wrap:normal}
+#panel .matrix .product-ref {display:flex;min-width:200px}
+#panel .matrix img {width:52px;height:52px;flex:none}
+#panel .matrix .link {margin-right:8px}
+#panel .fold summary:after {content:'+';color:var(--action)}
+#panel .fold[open] summary:after {content:'−'}
+#panel .tick {display:inline-flex;align-items:center;gap:10px;margin-bottom:16px}
+#failure:not(:empty),#modal output:not(:empty){display:block;color:#a52044;background:#fff2f6;padding:12px;margin:12px 0;border-radius:10px}
+#modal input {max-width:100%}
+@media(max-width:860px){
+  .site-header #menu {display:inline-flex;color:white;align-items:center;justify-content:center;font-size:22px}
+  .site-header #lookup,.site-header .catalog-trigger {display:none}
+  .site-header .header-inner {display:flex}
+  .back {font-size:13px}
+}

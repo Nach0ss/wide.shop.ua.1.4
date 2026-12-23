@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#241432" />
+    <meta name="robots" content="noindex" />
+    <title>Особисті дані — WIDE</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../icons.css" />
+    <script src="https://unpkg.com/lucide@1.94.0/dist/umd/lucide.min.js" defer></script>
+    <script src="../catalog-data.js" defer></script>
+    <link rel="stylesheet" href="profile.css" />
+    <script src="store.js" defer></script>
+    <link rel="stylesheet" href="../cart.css" />
+    <link rel="stylesheet" href="../wide.css" />
+    <script src="../wide-config.js" defer></script>
+    <script src="../wide.js" data-page="profile" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <div class="announcement-inner">
+        <img class="announcement-banner" src="../assets/wide-sale-banner.png" alt="Новорічний розпродаж: знижки до 60%" />
+        <button class="announcement-close" aria-label="Закрити повідомлення">×</button>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="icon-button mobile-menu-button" id="mobile-menu-button" aria-label="Відкрити меню" aria-expanded="false"><i data-lucide="menu" aria-hidden="true"></i></button>
+        <a class="brand" href="../index.html" aria-label="WIDE — на головну"><img class="brand-horizontal" src="../assets/wide-horizontal-holiday-white.png" alt="WIDE зі святковою гірляндою" /></a>
+
+        <div class="catalog-wrap">
+          <button class="catalog-trigger" id="catalog-trigger" aria-expanded="false">
+            <i data-lucide="layout-grid" aria-hidden="true"></i>
+            <span>Каталог</span>
+          </button>
+          <div class="catalog-popover" id="catalog-popover" hidden></div>
+        </div>
+
+        <form class="search-box" id="search-form" role="search">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input id="search-input" type="search" placeholder="Я шукаю..." autocomplete="off" aria-label="Пошук товарів" />
+          <i class="search-mic" data-lucide="mic" aria-hidden="true"></i>
+          <button type="button" class="search-clear" id="search-clear" aria-label="Очистити пошук" hidden>×</button>
+          <button class="search-submit" type="submit">Знайти</button>
+        </form>
+
+        <div class="header-actions">
+          <button class="header-action account-action" id="account-button" aria-label="Мій профіль">
+            <i data-lucide="user-round" aria-hidden="true"></i>
+          </button>
+          <button class="header-action favorites-action" id="favorites-button" aria-label="Обране">
+            <i data-lucide="heart" aria-hidden="true"></i><b class="action-count" id="favorite-count" hidden>0</b>
+          </button>
+          <button class="header-action cart-action" id="cart-button" aria-label="Кошик">
+            <i data-lucide="shopping-cart" aria-hidden="true"></i><b class="action-count" id="cart-count" hidden>0</b>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-search-row">
+      <form class="search-box mobile-search" id="mobile-search-form" role="search">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="mobile-search-input" type="search" placeholder="Я шукаю..." aria-label="Пошук товарів" />
+        <i class="search-mic" data-lucide="mic" aria-hidden="true"></i>
+        <button type="submit" class="search-submit">Знайти</button>
+      </form>
+    </div>
+
+
+    <div class="cabinet">
+      <nav id="side" aria-label="Особистий кабінет"></nav>
+      <main id="panel" tabindex="-1"></main>
+    </div>
+    <noscript>Увімкніть JavaScript, щоб відкрити кабінет WIDE.</noscript>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="../index.html" aria-label="WIDE — на головну"><img class="footer-horizontal-logo" src="../assets/wide-horizontal-white.png" alt="WIDE" /></a>
+          <p>Твій простір для вдалих покупок.<br>Знаходь більше з WIDE.</p>
+        </div>
+        <div class="footer-column"><h3>Покупцям</h3><a href="#catalog">Каталог товарів</a><a href="#orders">Мої замовлення</a><a href="#addresses">Адреси доставки</a></div>
+        <div class="footer-column"><h3>Мій WIDE</h3><a href="#personal">Особисті дані</a><a href="#favorites">Обране</a><a href="#settings">Налаштування акаунту</a></div>
+        <div class="footer-column contact-column"><h3>Ми на зв’язку</h3><a href="mailto:hello@wide.example">hello@wide.example</a><span>Демонстраційна адреса</span><a href="../index.html#footer">Контакти магазину ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© WIDE. Усі права захищено.</span><span class="made-with">Зроблено з <b>♡</b> в Україні</span></div>
+    </footer>
+  </body>
+</html>
